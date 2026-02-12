@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Roguelite Breaker</title>
+    <meta name="description" content="A roguelite block breaker game with neon aesthetics.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- UI Overlays -->
+        <div id="start-screen" class="ui-screen active">
+            <h1 class="glitch" data-text="NEON BREAKER">NEON BREAKER</h1>
+            <p class="subtitle">ROGUE PROTOCOL INITIATED</p>
+            <button id="start-btn" class="neon-btn">INITIALIZE</button>
+        </div>
+
+        <div id="game-over-screen" class="ui-screen hidden">
+            <h2 class="glitch" data-text="SYSTEM FAILURE">SYSTEM FAILURE</h2>
+            <p id="final-score">SCORE: 0</p>
+            <button id="restart-btn" class="neon-btn">REBOOT SYSTEM</button>
+        </div>
+
+        <div id="upgrade-screen" class="ui-screen hidden">
+            <h2>SYSTEM UPGRADE AVAILABLE</h2>
+            <div id="upgrade-container" class="upgrade-grid">
+                <!-- Upgrades will be injected here via JS -->
+            </div>
+        </div>
+
+        <div id="hud">
+            <div class="hud-item">WAVE: <span id="wave-display">1</span></div>
+            <div class="hud-item">SCORE: <span id="score-display">0</span></div>
+            <div class="hud-item">HP: <span id="hp-display">3</span></div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

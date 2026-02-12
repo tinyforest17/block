@@ -1,0 +1,211 @@
+:root {
+    --bg-color: #050510;
+    --primary-color: #00f3ff;
+    --secondary-color: #bc13fe;
+    --accent-color: #ffe600;
+    --text-color: #ffffff;
+    --ui-overlay-bg: rgba(5, 5, 16, 0.9);
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    max-width: 800px;
+    max-height: 1000px;
+    box-shadow: 0 0 50px rgba(0, 243, 255, 0.1);
+    background: #000;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* UI Overlay Generic Styles */
+.ui-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--ui-overlay-bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Typography & Glitch Effects */
+h1, h2 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+}
+
+.glitch {
+    position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+}
+
+.glitch::before {
+    left: 2px;
+    text-shadow: -1px 0 #ff00c1;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -2px;
+    text-shadow: -1px 0 #00fff9;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(38px, 9999px, 86px, 0); }
+    5% { clip: rect(69px, 9999px, 26px, 0); }
+    10% { clip: rect(8px, 9999px, 5px, 0); }
+    /* ... shortened for brevity, usually more keyframes make it look better */
+    100% { clip: rect(61px, 9999px, 6px, 0); }
+}
+
+@keyframes glitch-anim2 {
+    0% { clip: rect(54px, 9999px, 59px, 0); }
+    5% { clip: rect(21px, 9999px, 15px, 0); }
+    100% { clip: rect(28px, 9999px, 64px, 0); }
+}
+
+p.subtitle {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    color: var(--secondary-color);
+    margin-bottom: 3rem;
+    text-shadow: 0 0 5px var(--secondary-color);
+}
+
+/* Neon Buttons */
+.neon-btn {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 1rem 3rem;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.neon-btn:hover {
+    background: var(--primary-color);
+    color: var(--bg-color);
+    box-shadow: 0 0 20px var(--primary-color), 0 0 50px var(--primary-color);
+}
+
+/* Upgrade Grid */
+.upgrade-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 90%;
+}
+
+.upgrade-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--secondary-color);
+    padding: 20px;
+    width: 200px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.upgrade-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px var(--secondary-color);
+    background: rgba(188, 19, 254, 0.1);
+}
+
+.upgrade-card h3 {
+    font-size: 1rem;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    text-shadow: none;
+}
+
+.upgrade-card p {
+    font-size: 0.9rem;
+    color: #ddd;
+}
+
+/* HUD */
+#hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 5;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.hud-item span {
+    color: var(--accent-color);
+}
